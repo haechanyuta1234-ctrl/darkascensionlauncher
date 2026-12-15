@@ -1,0 +1,11 @@
+const $=id=>document.getElementById(id);
+function message(title,detail){$('status-title').textContent=title;$('status-text').textContent=detail}
+$('offline-btn').addEventListener('click',async()=>{try{const r=await window.darkAscension.saveOffline($('offline-name').value.trim());$('auth-status').textContent='OFFLINE: '+r.name;message('PERFIL OFFLINE GUARDADO','Listo para configurar el paquete.');$('message').textContent='Perfil local guardado.'}catch(e){$('message').textContent=e.message}});
+$('play-btn').addEventListener('click',async()=>{ $('play-btn').disabled=true;$('progress-bar').style.width='0%';message('SINCRONIZANDO ARCHIVOS','Comprobando versiones y hashes…');try{const r=await window.darkAscension.syncPack();$('progress-bar').style.width='100%';message('PAQUETE SINCRONIZADO',`${r.files} archivos verificados · Forge ${r.forge}`);$('message').textContent='El paquete está preparado. La instalación y el inicio del juego se habilitarán al conectar el motor de lanzamiento.'}catch(e){message('NO SE PUDO PREPARAR','Revisá la configuración del repositorio.');$('message').textContent=e.message}finally{$('play-btn').disabled=false}});
+window.darkAscension.onPackProgress(p=>{$('progress-bar').style.width=Math.round(p.done/p.total*100)+'%';$('status-text').textContent=`${p.done}/${p.total} · ${p.file}`});
+$('folder-btn').addEventListener('click',()=>window.darkAscension.openFolder());
+$('update-btn').addEventListener('click',async()=>{const r=await window.darkAscension.checkUpdate();$('message').textContent=r.ok?(r.version?'Actualización disponible: '+r.version:'No se detectaron actualizaciones.'):'No se pudo consultar: '+r.error});
+window.darkAscension.onUpdateAvailable(v=>{ $('message').textContent='Nueva versión del launcher: '+v; $('update-btn').textContent='DESCARGAR ACTUALIZACIÓN'; $('update-btn').onclick=()=>window.darkAscension.downloadUpdate()});
+window.darkAscension.onUpdateProgress(p=>$('message').textContent='Descargando actualización: '+p+'%');
+window.darkAscension.onUpdateReady(()=>{ $('message').textContent='Actualización lista. Reiniciá para instalarla.'; $('update-btn').textContent='REINICIAR E INSTALAR'; $('update-btn').onclick=()=>window.darkAscension.installUpdate()});
+window.darkAscension.onUpdateError(e=>$('message').textContent='Actualizador: '+e);

@@ -1,13 +1,20 @@
 <!doctype html>
-<html lang="es"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dark Ascension</title><link rel="stylesheet" href="style.css"></head>
-<body><div class="shell">
-  <aside><div class="brand-mark">DA</div><div class="brand">DARK<br>ASCENSION</div><div class="side-line"></div><small>FORGE EDITION</small><div class="side-bottom">MINECRAFT<br>JAVA 1.20.1</div></aside>
-  <main><header><span>LAUNCHER OFICIAL</span><span id="version">v0.1.0 · PRE-ALPHA</span></header>
-    <section class="hero"><p class="eyebrow">EL MUNDO ESPERA</p><h1>LA ASCENSIÓN<br><em>COMIENZA.</em></h1><p class="sub">Una aventura. Siete capítulos. Un destino.</p></section>
-    <section class="panel"><div class="panel-title">PERFIL DE JUGADOR <span id="auth-status">SIN SESIÓN</span></div>
-      <div class="login-row"><input id="offline-name" maxlength="16" placeholder="Nombre para modo offline"><button id="offline-btn" class="secondary">USAR OFFLINE</button><button id="ms-btn" class="secondary" disabled title="Se habilitará al integrar la autenticación Microsoft">MICROSOFT · PRÓXIMAMENTE</button></div>
-      <p class="hint">El modo offline sirve para perfiles locales y servidores que lo permitan. La cuenta Microsoft será necesaria para servidores con autenticación oficial.</p>
-    </section>
-    <section class="bottom"><div class="status"><div class="dot"></div><div><b id="status-title">LISTO PARA PREPARAR</b><small id="status-text">Forge 1.20.1 · Java 17</small></div></div><button id="play-btn">PREPARAR MODPACK</button></section>
-    <div class="progress"><div id="progress-bar"></div></div><footer><button id="folder-btn">ABRIR CARPETA</button><button id="update-btn">BUSCAR ACTUALIZACIONES</button><span id="message">Esperando configuración del paquete.</span></footer>
-  </main></div><script src="renderer.js"></script></body></html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: https://i.ytimg.com;">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dark Ascension Launcher</title><link rel="stylesheet" href="style.css">
+</head>
+<body><div class="window">
+<header class="titlebar"><div class="window-brand"><span class="mini-mark">DA</span><span>DARK ASCENSION</span></div><div class="window-controls"><button id="min-btn">—</button><button id="max-btn">□</button><button id="close-btn" class="close">×</button></div></header>
+<main>
+<section id="landing" class="screen active">
+ <div class="topline"><span>MINECRAFT 1.20.1 <i></i> FORGE 47.4.28</span><span>LAUNCHER PREVIEW 0.7.0</span></div>
+ <div class="landing-content"><div class="brand-copy"><div class="eyebrow">UN MUNDO. MUCHOS DESAFÍOS.</div><h1>DARK<br><em>ASCENSION</em></h1><div class="server-pill"><span class="server-dot"></span><span id="landing-server">SERVIDOR SIN CONFIGURAR</span></div><button id="enter-btn" class="primary"><span>JUGAR</span><b>›</b></button><p class="hint" id="landing-hint">Vista de prueba · configurá el servidor para continuar.</p></div></div>
+ <div class="landing-bottom"><div class="account"><div class="account-symbol">◈</div><div><small>PERFIL LOCAL</small><strong id="profile-name">Sin configurar</strong></div></div><div class="account-controls"><input id="offline-name" maxlength="16" placeholder="Nombre offline"><button id="offline-btn" class="secondary">GUARDAR PERFIL</button><button id="microsoft-btn" class="secondary">MICROSOFT</button></div><button id="folder-btn" class="link-btn">CARPETA DEL JUEGO ↗</button></div>
+</section>
+<section id="game-menu" class="screen menu-screen"><div class="menu-left"><div class="eyebrow">BIENVENIDO A</div><h1>DARK<br><em>ASCENSION</em></h1><div class="server-pill"><span class="server-dot" id="menu-dot"></span><span id="menu-server">SERVIDOR SIN CONFIGURAR</span></div><button id="connect-btn" class="primary"><span>JUGAR</span><b>›</b></button><button id="settings-btn" class="secondary wide">CONFIGURACIÓN</button><button id="exit-btn" class="secondary wide">SALIR</button><p class="hint" id="menu-hint">El acceso al servidor se habilitará al configurar la dirección.</p></div><div class="menu-mark">DA<span>✦</span></div></section>
+<section id="settings" class="screen settings-screen"><div class="settings-head"><div><div class="eyebrow">DARK ASCENSION</div><h2>CONFIGURACIÓN</h2></div><button id="back-btn" class="secondary">VOLVER</button></div><div class="settings-grid"><div class="setting-card"><h3>Servidor</h3><label>Dirección IP o dominio</label><input id="server-host" placeholder="ejemplo: play.midominio.com"><label>Puerto</label><input id="server-port" type="number" min="1" max="65535" placeholder="25565"><p class="hint">Estos datos se guardan en tu PC. Todavía no se conecta al servidor desde esta vista previa.</p></div><div class="setting-card"><h3>Juego</h3><div class="info-row"><span>Minecraft</span><strong>1.20.1</strong></div><div class="info-row"><span>Forge</span><strong>47.4.28</strong></div><div class="info-row"><span>Java requerido</span><strong>17 (64-bit)</strong></div><div class="info-row"><span>Carpeta</span><strong> .dark-ascension </strong></div></div></div><div class="settings-footer"><span id="settings-message">Los cambios se guardan localmente.</span><button id="save-settings" class="primary compact">GUARDAR CAMBIOS</button></div></section>
+<footer><span>© DARK ASCENSION</span><span id="message">VERSIÓN DE PRUEBA DE INTERFAZ</span></footer>
+</main></div><script src="renderer.js"></script></body></html>

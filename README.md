@@ -1,56 +1,33 @@
-# Dark Ascension Launcher — base 0.1.0
+# Dark Ascension Launcher 0.7.0 — vista previa funcional
 
-Launcher Windows para Dark Ascension (Minecraft Java 1.20.1 / Forge).
+## Ejecutar en Windows
 
-## Estado de esta base
+1. Instalar Node.js 22 LTS.
+2. Abrir PowerShell dentro de esta carpeta.
+3. Ejecutar:
 
-Incluye:
-- Interfaz inicial con identidad Dark Ascension.
-- Perfil local offline (nombre guardado localmente).
-- Sincronizador de archivos por manifiesto y verificación SHA-256.
-- Infraestructura de actualización del launcher mediante GitHub Releases.
-- Carpeta de juego separada en `%AppData%/.dark-ascension`.
-
-**Todavía no es una versión jugable completa:** faltan conectar el flujo real de autenticación Microsoft, la instalación de Forge/Java y el arranque del cliente. El botón actual prepara y verifica archivos; no inicia Minecraft todavía. No distribuir como versión final.
-
-## Requisitos de desarrollo
-
-- Windows 10/11 de 64 bits
-- Node.js 20 LTS o superior
-- Git
-
-## Ejecutar en modo desarrollo
-
-```bash
-npm install
-npm start
+```powershell
+npm.cmd install
+npm.cmd start
 ```
 
-## Configuración necesaria antes de compilar
+## Qué se puede probar
 
-1. Crear un repositorio público para el launcher: `DarkAscensionLauncher`.
-2. Crear otro repositorio público para el paquete: `DarkAscension-Pack` (recomendado separar código y binarios).
-3. Reemplazar `TU_USUARIO_GITHUB` en `src/main.cjs` por el usuario/organización real.
-4. Copiar `manifest.example.json` como `manifest.json` en la raíz del repositorio del paquete.
-5. Cada archivo del paquete debe tener URL HTTPS directa y SHA-256 real.
-6. Configurar `owner` y `repo` en `package.json`.
-7. Crear y configurar la aplicación Microsoft (Client ID y redirect flow) antes de habilitar el botón Microsoft. Nunca subir secretos ni tokens al repositorio.
+- Ventana sin marco: minimizar, maximizar y cerrar.
+- Pantalla inicial y transición al menú principal.
+- Menú principal con JUGAR, CONFIGURACIÓN y SALIR.
+- Pantalla de configuración: guardar IP/dominio y puerto localmente.
+- Guardar un perfil offline local.
+- Abrir la carpeta de datos del launcher.
 
-## Crear instalador
+## Qué todavía NO está implementado
 
-```bash
-npm run dist
-```
+Esta versión es una prueba de interfaz y persistencia local; no inicia Minecraft ni conecta al servidor todavía.
 
-El instalador se genera en `release/`. Para publicar actualizaciones, crear una GitHub Release con los artefactos generados y publicar el `latest.yml` junto con el instalador.
+- Login Microsoft real (OAuth + autenticación de Minecraft).
+- Instalación de Minecraft 1.20.1, Forge 47.4.28 y Java 17.
+- Descarga/sincronización real del modpack (falta recibir el ZIP definitivo y definir el manifiesto).
+- Conexión al servidor desde el botón JUGAR y contador real de jugadores (falta IP/puerto definitivo y el módulo de lanzamiento).
+- Actualizaciones del launcher: necesitan publicar una release válida en GitHub.
 
-## Diseño de distribución
-
-- Repositorio del launcher: código fuente y GitHub Releases del `.exe`.
-- Repositorio del modpack: `manifest.json` y archivos del modpack.
-- No subir archivos `.jar` de mods con licencias que prohíban redistribución. Para esos mods, el manifiesto debe apuntar a una fuente autorizada o usar un método de descarga permitido.
-- El manifiesto debe contener hashes SHA-256 reales; el launcher rechaza archivos cuyo hash no coincida.
-
-## Próximo hito
-
-Integrar EML Lib / motor de lanzamiento en el proceso principal, validar instalación Forge 1.20.1 + Java 17, implementar Microsoft OAuth y el perfil offline, y recién entonces habilitar **JUGAR**.
+El fondo es una imagen de un Cherry Grove con shaders servida desde i.ytimg.com; requiere internet. Antes de publicar el launcher, verificar los derechos de uso de esa imagen o reemplazarla por una captura propia/con licencia adecuada.

@@ -1,11 +1,15 @@
 const $=id=>document.getElementById(id);
-function message(title,detail){$('status-title').textContent=title;$('status-text').textContent=detail}
-$('offline-btn').addEventListener('click',async()=>{try{const r=await window.darkAscension.saveOffline($('offline-name').value.trim());$('auth-status').textContent='OFFLINE: '+r.name;message('PERFIL OFFLINE GUARDADO','Listo para configurar el paquete.');$('message').textContent='Perfil local guardado.'}catch(e){$('message').textContent=e.message}});
-$('play-btn').addEventListener('click',async()=>{ $('play-btn').disabled=true;$('progress-bar').style.width='0%';message('SINCRONIZANDO ARCHIVOS','Comprobando versiones y hashes…');try{const r=await window.darkAscension.syncPack();$('progress-bar').style.width='100%';message('PAQUETE SINCRONIZADO',`${r.files} archivos verificados · Forge ${r.forge}`);$('message').textContent='El paquete está preparado. La instalación y el inicio del juego se habilitarán al conectar el motor de lanzamiento.'}catch(e){message('NO SE PUDO PREPARAR','Revisá la configuración del repositorio.');$('message').textContent=e.message}finally{$('play-btn').disabled=false}});
-window.darkAscension.onPackProgress(p=>{$('progress-bar').style.width=Math.round(p.done/p.total*100)+'%';$('status-text').textContent=`${p.done}/${p.total} · ${p.file}`});
-$('folder-btn').addEventListener('click',()=>window.darkAscension.openFolder());
-$('update-btn').addEventListener('click',async()=>{const r=await window.darkAscension.checkUpdate();$('message').textContent=r.ok?(r.version?'Actualización disponible: '+r.version:'No se detectaron actualizaciones.'):'No se pudo consultar: '+r.error});
-window.darkAscension.onUpdateAvailable(v=>{ $('message').textContent='Nueva versión del launcher: '+v; $('update-btn').textContent='DESCARGAR ACTUALIZACIÓN'; $('update-btn').onclick=()=>window.darkAscension.downloadUpdate()});
-window.darkAscension.onUpdateProgress(p=>$('message').textContent='Descargando actualización: '+p+'%');
-window.darkAscension.onUpdateReady(()=>{ $('message').textContent='Actualización lista. Reiniciá para instalarla.'; $('update-btn').textContent='REINICIAR E INSTALAR'; $('update-btn').onclick=()=>window.darkAscension.installUpdate()});
-window.darkAscension.onUpdateError(e=>$('message').textContent='Actualizador: '+e);
+const show=id=>{document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active')};
+$('min-btn').onclick=()=>window.darkAscension.minimize();$('max-btn').onclick=()=>window.darkAscension.toggleMaximize();$('close-btn').onclick=()=>window.darkAscension.close();
+let config={host:'',port:'25565',name:''};
+(async()=>{try{config=await window.darkAscension.getConfig();$('server-host').value=config.host||'';$('server-port').value=config.port||'25565';if(config.name){$('offline-name').value=config.name;$('profile-name').textContent=config.name}serverLabel()}catch{}})();
+function serverLabel(){const s=config.host?`${config.host}:${config.port||25565}`:'SERVIDOR SIN CONFIGURAR';$('landing-server').textContent=s;$('menu-server').textContent=s}
+serverLabel();
+$('enter-btn').onclick=()=>{show('game-menu');$('message').textContent='MENÚ PRINCIPAL · VISTA PREVIA'};
+$('settings-btn').onclick=()=>{show('settings');$('message').textContent='CONFIGURACIÓN'};
+$('back-btn').onclick=()=>{show('game-menu')};
+$('save-settings').onclick=async()=>{const host=$('server-host').value.trim(),port=$('server-port').value.trim()||'25565';if(Number(port)<1||Number(port)>65535||!/^\d+$/.test(port)){$('settings-message').textContent='El puerto debe estar entre 1 y 65535.';return}config={...config,host,port};try{await window.darkAscension.saveConfig(config);serverLabel();$('settings-message').textContent='Configuración guardada en esta PC.'}catch(e){$('settings-message').textContent=e.message}};
+$('offline-btn').onclick=async()=>{try{const r=await window.darkAscension.saveOffline($('offline-name').value.trim());config.name=r.name;$('profile-name').textContent=r.name;await window.darkAscension.saveConfig(config);$('message').textContent='Perfil offline guardado.'}catch(e){$('message').textContent=e.message}};
+$('microsoft-btn').onclick=()=>{$('message').textContent='Inicio de sesión Microsoft: pendiente de integrar OAuth y autenticación Minecraft.'};
+$('connect-btn').onclick=()=>{$('menu-hint').textContent=config.host?'Servidor configurado. Falta instalar/iniciar Minecraft y completar la autenticación.':'Primero configurá la IP y el puerto en CONFIGURACIÓN.';$('message').textContent='Conexión real todavía no habilitada en esta versión.'};
+$('exit-btn').onclick=()=>window.darkAscension.close();$('folder-btn').onclick=()=>window.darkAscension.openFolder();

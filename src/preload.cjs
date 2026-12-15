@@ -1,10 +1,14 @@
 const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('darkAscension', {
-  syncPack: () => ipcRenderer.invoke('pack:sync'),
+  minimize: () => ipcRenderer.send('window:minimize'),
+  toggleMaximize: () => ipcRenderer.send('window:toggle-maximize'),
+  close: () => ipcRenderer.send('window:close'),
   checkUpdate: () => ipcRenderer.invoke('app:check-update'),
   downloadUpdate: () => ipcRenderer.invoke('app:download-update'),
   installUpdate: () => ipcRenderer.invoke('app:install-update'),
   saveOffline: name => ipcRenderer.invoke('account:save-offline', name),
+  getConfig: () => ipcRenderer.invoke('config:get'),
+  saveConfig: config => ipcRenderer.invoke('config:save', config),
   openFolder: () => ipcRenderer.invoke('launcher:open-folder'),
   status: () => ipcRenderer.invoke('launcher:status'),
   onPackProgress: cb => ipcRenderer.on('pack:progress', (_e,v)=>cb(v)),
